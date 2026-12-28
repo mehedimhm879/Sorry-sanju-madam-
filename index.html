@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanju, sorry</title>
+<meta name="claude:search" content="An animated pink and white Bangla apology page addressed to Sanju. The visitor opens a letter, taps promises, gets flowers and picks a reply while hearts float up.">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Galada&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:#fff0f5}
+body{margin:0;color:#4a1f35;font:1.1rem/1.9 'Hind Siliguri',sans-serif;background:linear-gradient(#fff,#ffd6e6,#fff) fixed;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:30rem;margin:auto;padding:2.5rem 1.25rem;text-align:center}
+h1,h2{font-family:Galada,cursive;font-weight:400;color:#d6246e;line-height:1.5;margin:.5rem 0}
+h1{font-size:3.6rem}h2{font-size:2rem;margin-top:2.5rem}
+.beat{font-size:5rem;display:inline-block;animation:beat 1.3s infinite}
+@keyframes beat{15%,45%{transform:scale(1.2)}30%{transform:scale(1)}}
+button{font:600 1rem/1.8 'Hind Siliguri',sans-serif;padding:.7rem 1.4rem;margin:.3rem;border-radius:2rem;border:2px solid #d6246e;background:#d6246e;color:#fff;cursor:pointer;transition:transform .2s}
+button:active{transform:scale(.93)}
+button.alt{background:#fff;color:#d6246e}
+.card{background:#fff;border:2px solid #ffb3cf;border-radius:1.2rem;padding:1.25rem;box-shadow:0 8px 24px #d6246e22;animation:pop .6s both}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(30px)}}
+.card p{animation:pop .6s both}.card p:nth-child(2){animation-delay:.5s}.card p:nth-child(3){animation-delay:1s}
+.promise{display:block;width:100%;margin:.6rem 0}
+#flowers{font-size:2.5rem;min-height:4.5rem;overflow-wrap:anywhere}
+#flowers span{display:inline-block;animation:pop .5s both}
+.fly{position:fixed;bottom:-3rem;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.slide{animation:pop .6s both}
+#bloom{width:min(100%,20rem);display:block;margin:auto}
+#bloom ellipse{transform-origin:100px 100px;animation:bl 1s both}
+@keyframes bl{from{transform:rotate(0) scale(0);opacity:0}}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 40%,#ff7fb055,transparent 65%);animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.2;transform:scale(.8)}to{opacity:1;transform:scale(1.3)}}
+h1{animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-10px)}}
+.card{animation:pop .6s both,shine 2.5s ease-in-out .6s infinite alternate}
+@keyframes shine{to{box-shadow:0 0 36px #ff5c9c88}}
+.card button{animation:pop .5s 1s both}
+#bloom{animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.tap{position:fixed;z-index:2;pointer-events:none;animation:tap .9s ease-out forwards}
+@keyframes tap{to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0}}
+[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.fly{display:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="beat" aria-hidden="true">💗</div>
+<h1>Sanju,</h1>
+<div id="box" aria-live="polite"></div>
+</main>
+<script>
+function fly(){const s=document.createElement('span');s.className='fly';s.setAttribute('aria-hidden','true');s.textContent=['💗','🌸','💕','🤍'][Math.random()*4|0];s.style.left=Math.random()*94+'vw';s.style.fontSize=1+Math.random()*1.5+'rem';s.style.animationDuration=5+Math.random()*5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),10000)}
+setInterval(fly,350);
+addEventListener('pointerdown',e=>{for(let i=0;i<8;i++){const s=document.createElement('span');s.className='tap';s.setAttribute('aria-hidden','true');s.textContent=['💗','✨','🌹'][i%3];s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.setProperty('--x',Math.cos(i*.8)*80+'px');s.style.setProperty('--y',Math.sin(i*.8)*80+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),900)}});
+function type(el,t){if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=t;return}el.setAttribute('aria-label',t);const g=[...new Intl.Segmenter('bn').segment(t)].map(x=>x.segment);let i=0;(function step(){el.textContent=g.slice(0,++i).join('');if(i<g.length&&el.isConnected)setTimeout(step,55)})()}
+const slides=[
+['রাগ করে আছ? তোমার মুখের হাসিটা খুব মিস করছি। একবার এটা দেখো 🌹',['💌 দেখি']],
+['তুমি কি এখনো রাগ করে আছ?',['হ্যাঁ, অনেক','একটু একটু']],
+['আমি সত্যিই দুঃখিত। দায় আমার, কোনো অজুহাত দেব না। আমার কথাটা শুনবে?',['বলো','শুনছি']],
+['আমি কী করলে তোমার ভালো লাগবে?',['মন দিয়ে কথা শোনা','একটু সময় দেওয়া','একটা hug 🤗']],
+['প্রতিশ্রুতি দিচ্ছি, একই ভুল যেন না হয় সেই চেষ্টা করব। একটা ফুল নেবে?',['🌷 দাও','দেখি কেমন']]];
+const box=document.getElementById('box');
+const btn=(t,f,alt)=>{const b=document.createElement('button');b.textContent=t;if(alt)b.className='alt';b.onclick=f;return b};
+const card=text=>{box.innerHTML='<div class="card slide"><p></p></div>';const c=box.firstChild;c.firstChild.style.minHeight='3.8em';type(c.firstChild,text);return c};
+function show(i){if(i==slides.length)return flower();const[q,a]=slides[i],c=card(q);a.forEach((t,j)=>c.appendChild(btn(t,()=>show(i+1),j)))}
+function flower(){
+const c=card('এই ফুলটা তোমার জন্য 🌸');
+let s='<svg id="bloom" viewBox="0 0 200 250" role="img" aria-label="বড় গোলাপি ফুল"><path d="M100 110Q90 180 100 248" stroke="#3d9a62" stroke-width="6" fill="none"/><path d="M97 190Q50 160 45 200Q75 220 97 190M99 215Q145 180 158 215Q130 242 99 215" fill="#5bb87c"/>';
+[[10,52,'#f0518f',0],[10,42,'#ff83b1',22],[8,30,'#ffb3cf',0]].forEach(([n,len,col,off],k)=>{for(let i=0;i<n;i++)s+=`<g transform="rotate(${i*360/n+off} 100 100)"><ellipse cx="100" cy="${100-len*.8}" rx="${len*.38}" ry="${len}" fill="${col}" stroke="#fff" style="animation-delay:${k*.5+i*.06}s"/></g>`});
+c.insertAdjacentHTML('beforeend',s+'<circle cx="100" cy="100" r="17" fill="#ffd34d"/></svg>');
+c.appendChild(btn('পরেরটা',last))}
+function last(){
+const c=card('আমাকে মাফ করে দাও 🥺');
+const r=document.createElement('p');r.setAttribute('role','status');
+const say=t=>()=>{r.textContent=t;for(let i=0;i<20;i++)setTimeout(fly,i*60)};
+c.append(btn('আচ্ছা, মাফ করে দিলাম 💗',say('ধন্যবাদ Sanju 💗 আমাকে একটা মেসেজ দিও।')),r)}
+show(0);
+</script>
+</body>
+</html>
